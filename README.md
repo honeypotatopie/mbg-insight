@@ -52,8 +52,8 @@ Fitur aplikasi: analisis satu komentar (label, tingkat keyakinan, peluang tiap k
 2. **Pembersihan:** validasi label → buang teks kosong → buang duplikat → split stratified 70/15/15 (seed 42). Tidak ada teks yang tumpang tindih antar split.
 3. **Panjang token maksimal** ditentukan dari distribusi token IndoBERT: kandidat terkecil yang mencakup ≥95% komentar.
 4. **Baseline:** TF-IDF (kata 1–2 gram + karakter 2–5 gram) + Logistic Regression, tanpa bobot dan `balanced`.
-5. **Fine-tuning `indobenchmark/indobert-lite-base-p1`** (ALBERT, ±11,7 juta parameter) dengan training loop PyTorch: AdamW (lr 2e-5, weight decay 0,01), scheduler linear + warmup 10%, fp16, gradient clipping 1,0, batch 32, maksimal 5 epoch, early stopping patience 2 pada Macro F1 validation.
-6. **Eksperimen ketidakseimbangan kelas** (dipilih berdasarkan validation): E0 tanpa penanganan, E1 weighted CE `balanced`, E2 weighted CE akar, E3 random oversampling (hanya train). Lalu di atas yang terbaik: E4 lr 5e-5, E5 buang silver label confidence < 0,6 dari train.
+5. **Fine-tuning `indobenchmark/indobert-lite-base-p1`** (ALBERT, ±11,7 juta parameter) dengan training loop PyTorch: AdamW (lr 2e-5; 5e-5 pada E4, weight decay 0,01), scheduler linear + warmup 10%, fp16, gradient clipping 1,0, batch 32, maksimal 5 epoch, early stopping patience 2 pada Macro F1 validation.
+6. **Eksperimen ketidakseimbangan kelas** (dipilih berdasarkan validation): E0 tanpa penanganan, E1 weighted CE `balanced`, E2 weighted CE akar, E3 random oversampling (hanya train). Lalu di atas yang terbaik: E4 lr 5e-5, E5 buang silver label confidence < 0,6 dari train. Model akhir adalah **E4** (Macro F1 validation tertinggi, 0,7677).
 7. **Evaluasi sekali pada data uji**: Accuracy, Macro F1, Confusion Matrix, F1 per kelas, dan analisis kesalahan.
 
 ## Hasil evaluasi (data uji, n = 750)
@@ -62,16 +62,17 @@ Fitur aplikasi: analisis satu komentar (label, tingkat keyakinan, peluang tiap k
 | Majority class | 0,6893 | 0,2720 | 0,8161 | 0,0000 | 0,0000 |
 | TF-IDF + LR (tanpa bobot) | 0,7973 | 0,5396 | 0,8748 | 0,0845 | 0,6595 |
 | TF-IDF + LR (balanced) ← dipilih via validation | 0,7653 | 0,6461 | 0,8452 | 0,4306 | 0,6626 |
-| **IndoBERT-lite (fine-tuned, E5)** | 0,7773 | 0,6806 | 0,8485 | 0,4785 | 0,7147 |
+| **IndoBERT-lite (fine-tuned, E4)** | 0,8307 | 0,7379 | 0,8863 | 0,5714 | 0,7560 |
 
 Baseline dan IndoBERT dievaluasi pada data uji yang sama (750 komentar, dievaluasi sekali setelah model dipilih lewat validation). IndoBERT dilatih di Colab (Tesla T4) dengan seed 42.
 
 **Temuan utama (dan batasannya):**
-- IndoBERT-lite unggul tipis atas baseline terbaik: Macro F1 +0,0345 dan Accuracy +0,0120. Ini satu kali pelatihan dengan satu seed dan Netral hanya 63 sampel uji, sehingga selisih ini belum terbukti signifikan secara statistik.
-- Macro F1 validation (0,7656) jauh lebih tinggi daripada uji (0,6806). Selisih ini wajar karena E5 dipilih dari 6 konfigurasi yang dibandingkan di validation, dan beda E5 dengan E4 hanya 0,0011.
-- Kelas Netral tetap terlemah (F1 0,4785, presisi 0,39): model sering menebak Netral, terutama untuk komentar sangat pendek.
-- Kesalahan terbanyak: Negatif→Netral (51), Negatif→Positif (46), Positif→Negatif (36). Error rate komentar dengan confidence silver label < 0,6 adalah 58,7% (n = 63) berbanding 11,8% untuk confidence ≥ 0,9, jadi sebagian error kemungkinan berasal dari noise label, bukan dari model.
-- Komentar dengan negasi justru tidak lebih sulit (error 13,1% vs 22,3% keseluruhan).
+- IndoBERT-lite unggul atas baseline terbaik: Macro F1 +0,0918 dan Accuracy +0,0654. Ini hasil satu run dengan satu seed dan Netral hanya 63 sampel uji; selisihnya belum diuji signifikansinya. Pada run lain dengan seed yang sama (model E5), Macro F1 uji 0,6806 (+0,0345 atas baseline), jadi besar keunggulannya tidak stabil antar-run.
+- Macro F1 validation (0,7677) lebih tinggi daripada uji (0,7379). Selisih ini wajar karena E4 dipilih dari 6 konfigurasi yang dibandingkan di validation, dan beda E4 dengan runner-up E5 hanya 0,0077.
+- Kelas Netral tetap terlemah (F1 0,5714, presisi dan recall sama-sama 0,5714, n = 63): model cenderung menebak Netral untuk komentar sangat pendek.
+- Kesalahan terbanyak: Positif→Negatif (38), Negatif→Positif (35), Netral→Negatif (23). Error rate komentar dengan confidence silver label < 0,6 adalah 46,0% (n = 63) berbanding 9,4% untuk confidence ≥ 0,9, jadi sebagian error kemungkinan berasal dari noise label, bukan dari model.
+- Komentar sangat pendek (≤ 3 kata) paling sulit: error 36,4% (n = 44).
+- Komentar dengan negasi justru tidak lebih sulit (error 10,2% vs 16,9% keseluruhan).
 - Skor mengukur kesesuaian dengan silver label, bukan kebenaran sentimen sebenarnya.
 
 Confusion matrix IndoBERT-lite pada data uji:
@@ -91,7 +92,7 @@ mbg-insight/
 ├── README.md
 ├── .gitignore
 ├── .streamlit/config.toml # tema & pengaturan (secrets TIDAK di-commit)
-├── notebooks/Zehan_103012500281.ipynb
+├── notebooks/Muhammad_Zehan_Royyan_Wahyudi_103012500281.ipynb
 ├── assets/                # grafik EDA, confusion matrix, statistik dataset
 ├── scripts/               # skrip EDA/baseline lokal, builder notebook, smoke test app
 ├── tests/test_core.py     # 30 unit test logika inti
@@ -99,7 +100,7 @@ mbg-insight/
 ```
 
 ## Cara menjalankan
-**Melatih ulang model:** buka `notebooks/Zehan_103012500281.ipynb` di Google Colab (GPU T4), simpan token Hugging Face sebagai secret `HF_TOKEN`, lalu *Run all*.
+**Melatih ulang model:** buka `notebooks/Muhammad_Zehan_Royyan_Wahyudi_103012500281.ipynb` di Google Colab (GPU T4), simpan token Hugging Face sebagai secret `HF_TOKEN`, lalu *Run all*.
 
 **Menjalankan aplikasi secara lokal (Python 3.11):**
 ```bash
