@@ -13,8 +13,9 @@ Lembaga kajian kebijakan publik perlu memantau respons masyarakat terhadap progr
 **Tujuan.** Membangun model klasifikasi sentimen tiga kelas dengan Macro F1 sebagai metrik utama, membandingkannya dengan baseline, lalu menerbitkannya sebagai aplikasi web publik.
 
 ## Demo
-- Aplikasi Streamlit: *(tautan ditambahkan setelah deploy)*
-- Tangkapan layar: `assets/demo.png` *(ditambahkan setelah deploy)*
+- Aplikasi Streamlit: https://honeypotatopie-mbg-insight.streamlit.app
+
+![Demo MBG Insight](assets/demo.png)
 
 Fitur aplikasi: analisis satu komentar (label, tingkat keyakinan, peluang tiap kelas, kata berpengaruh), analisis massal dari CSV dengan dashboard dan unduhan hasil, serta halaman informasi model dan keterbatasannya.
 
@@ -102,11 +103,11 @@ mbg-insight/
 
 **Menjalankan aplikasi secara lokal (Python 3.11):**
 ```bash
-git clone https://github.com/<username>/mbg-insight.git
+git clone https://github.com/honeypotatopie/mbg-insight.git
 cd mbg-insight
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-export HF_REPO_ID=<username-hf>/mbg-indobert         # Windows: set HF_REPO_ID=...
+export HF_REPO_ID=perkedelkentang/mbg-indobert       # Windows: set HF_REPO_ID=...
 streamlit run app.py
 ```
 **Tes:** `pip install pytest scikit-learn && pytest -q`
@@ -118,7 +119,7 @@ streamlit run app.py
 - Sekitar 15% baris data uji ditulis oleh komentator yang juga muncul di data latih.
 
 ## Tautan terkait
-- Hugging Face Hub: *(diisi setelah unggah)*
+- Hugging Face Hub: https://huggingface.co/perkedelkentang/mbg-indobert
 - Postingan LinkedIn: *(diisi setelah publikasi)*
 
 ## Acknowledgments
