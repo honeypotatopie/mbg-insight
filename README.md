@@ -27,7 +27,7 @@ Fitur aplikasi: analisis satu komentar (label, tingkat keyakinan, peluang tiap k
 | Tautan | https://www.kaggle.com/datasets/dzikriraihan/indonesian-youtube-comments-mbg-program |
 | Berkas | `comment_sentiment.csv` (5.035 baris × 9 kolom; SHA-256 `a0283b93…956fba`) |
 | Kolom | `Cleaned Comment` (masukan), `Sentiment` (label) |
-| Lisensi | *Belum terverifikasi. Halaman Kaggle yang dapat diakses tidak menampilkan lisensi; periksa tab License dan isi di sini.* |
+| Lisensi | CC0: Public Domain (sesuai keterangan di halaman Kaggle) |
 | Tanggal akses | 2026-12-05 |
 
 **Catatan anonimitas:** dataset memuat nama dan ID komentator. Kolom tersebut tidak dipakai sebagai fitur, tidak ditampilkan di output publik, dan berkas data tidak disimpan di repositori ini.
@@ -120,6 +120,7 @@ streamlit run app.py
 
 ## Tautan terkait
 - Hugging Face Hub: https://huggingface.co/perkedelkentang/mbg-indobert
+- Repositori GitHub: https://github.com/honeypotatopie/mbg-insight
 - Postingan LinkedIn: *(diisi setelah publikasi)*
 
 ## Acknowledgments
