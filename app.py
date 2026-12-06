@@ -207,7 +207,8 @@ def page_single():
             imp = imp.sort_values("pengaruh")
             fig = px.bar(imp, x="pengaruh", y="kata", orientation="h",
                          color=np.where(imp["pengaruh"] > 0, f"mendukung {label}", f"melemahkan {label}"),
-                         color_discrete_sequence=[COLORS[label], "#BDC1C6"])
+                         color_discrete_map={f"mendukung {label}": COLORS[label],
+                                             f"melemahkan {label}": "#BDC1C6"})
             fig.update_layout(height=320, title="Kata paling berpengaruh (occlusion)", legend_title="",
                               plot_bgcolor="white", margin=dict(l=10, r=10, t=40, b=10))
             st.plotly_chart(fig, use_container_width=True)
@@ -231,7 +232,9 @@ def page_batch():
     guess = core.guess_text_column(df)
     col = st.selectbox("Kolom komentar", list(df.columns),
                        index=list(df.columns).index(guess) if guess in df.columns else 0)
-    st.dataframe(df.head(5), use_container_width=True)
+    # Kolom identitas komentator tidak ditampilkan di pratinjau (data pribadi).
+    st.dataframe(df.drop(columns=[c for c in core.PII_COLS if c in df.columns]).head(5),
+                 use_container_width=True)
     if st.button("Jalankan analisis", type="primary"):
         try:
             prepared, info = core.prepare_batch(df, col)
@@ -309,7 +312,8 @@ def _dashboard(res):
     st.dataframe(view[[col, "sentimen_prediksi", "keyakinan"] +
                       [f"p_{l.lower()}" for l in core.LABELS]],
                  use_container_width=True, height=360)
-    st.download_button("Unduh hasil (CSV)", df.to_csv(index=False).encode("utf-8-sig"),
+    export = df.drop(columns=[c for c in core.PII_COLS if c in df.columns])
+    st.download_button("Unduh hasil (CSV)", export.to_csv(index=False).encode("utf-8-sig"),
                        file_name="mbg_insight_hasil.csv", mime="text/csv")
 
 
