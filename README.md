@@ -17,6 +17,19 @@ Lembaga kajian kebijakan publik perlu memantau respons masyarakat terhadap progr
 
 ![Demo MBG Insight](assets/demo.png)
 
+### Tangkapan layar
+| Positif | Negatif |
+|---|---|
+| ![Prediksi Positif](assets/demo_1.png) | ![Prediksi Negatif](assets/demo_2.png) |
+
+| Netral | Komentar campuran |
+|---|---|
+| ![Prediksi Netral](assets/demo_3.png) | ![Prediksi komentar campuran](assets/demo_4.png) |
+
+| Analisis massal dari CSV | Informasi model |
+|---|---|
+| ![Dashboard analisis massal](assets/demo_dashboard.png) | ![Informasi model](assets/demo_info.png) |
+
 Fitur aplikasi: analisis satu komentar (label, tingkat keyakinan, peluang tiap kelas, kata berpengaruh), analisis massal dari CSV dengan dashboard dan unduhan hasil, serta halaman informasi model dan keterbatasannya.
 
 ## Dataset
@@ -28,7 +41,7 @@ Fitur aplikasi: analisis satu komentar (label, tingkat keyakinan, peluang tiap k
 | Berkas | `comment_sentiment.csv` (5.035 baris × 9 kolom; SHA-256 `a0283b93…956fba`) |
 | Kolom | `Cleaned Comment` (masukan), `Sentiment` (label) |
 | Lisensi | CC0: Public Domain (sesuai keterangan di halaman Kaggle) |
-| Tanggal akses | 2026-12-05 |
+| Tanggal akses | 2026-12-06 |
 
 **Catatan anonimitas:** dataset memuat nama dan ID komentator. Kolom tersebut tidak dipakai sebagai fitur, tidak ditampilkan di output publik, dan berkas data tidak disimpan di repositori ini.
 
