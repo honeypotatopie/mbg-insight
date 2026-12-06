@@ -13,22 +13,20 @@ Lembaga kajian kebijakan publik perlu memantau respons masyarakat terhadap progr
 **Tujuan.** Membangun model klasifikasi sentimen tiga kelas dengan Macro F1 sebagai metrik utama, membandingkannya dengan baseline, lalu menerbitkannya sebagai aplikasi web publik.
 
 ## Demo
-- Aplikasi Streamlit: https://honeypotatopie-mbg-insight.streamlit.app
+Aplikasi Streamlit: https://honeypotatopie-mbg-insight.streamlit.app
 
-![Demo MBG Insight](assets/demo.png)
-
-### Tangkapan layar
-| Positif | Negatif |
-|---|---|
-| ![Prediksi Positif](assets/demo_1.png) | ![Prediksi Negatif](assets/demo_2.png) |
-
-| Netral | Komentar campuran |
-|---|---|
-| ![Prediksi Netral](assets/demo_3.png) | ![Prediksi komentar campuran](assets/demo_4.png) |
-
-| Analisis massal dari CSV | Informasi model |
-|---|---|
-| ![Dashboard analisis massal](assets/demo_dashboard.png) | ![Informasi model](assets/demo_info.png) |
+<p>
+<img src="assets/demo.png" width="48%" alt="Prediksi komentar Positif">
+<img src="assets/demo_2.png" width="48%" alt="Prediksi komentar Negatif">
+</p>
+<p>
+<img src="assets/demo_3.png" width="48%" alt="Prediksi komentar Netral">
+<img src="assets/demo_4.png" width="48%" alt="Prediksi komentar campuran">
+</p>
+<p>
+<img src="assets/demo_dashboard.png" width="48%" alt="Dashboard analisis massal dari CSV">
+<img src="assets/demo_model_info.png" width="48%" alt="Halaman informasi model">
+</p>
 
 Fitur aplikasi: analisis satu komentar (label, tingkat keyakinan, peluang tiap kelas, kata berpengaruh), analisis massal dari CSV dengan dashboard dan unduhan hasil, serta halaman informasi model dan keterbatasannya.
 
