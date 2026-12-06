@@ -111,7 +111,7 @@ mbg-insight/
 ```
 
 ## Cara menjalankan
-**Melatih ulang model:** buka `notebooks/Muhammad_Zehan_Royyan_Wahyudi_103012500281.ipynb` di Google Colab (GPU T4), simpan token Hugging Face sebagai secret `HF_TOKEN`, lalu *Run all*.
+**Melatih ulang model:** buka `notebooks/bebas weh_mbg-insight.ipynb` di Google Colab (GPU T4), simpan token Hugging Face sebagai secret `HF_TOKEN`, lalu *Run all*.
 
 **Menjalankan aplikasi secara lokal (Python 3.11):**
 ```bash
